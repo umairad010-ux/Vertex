@@ -1,9 +1,10 @@
 Options -Indexes
 
-# Protect credentials and SQL schema from direct web access.
-<Files "config.php">
+# Block private configuration and environment files.
+<FilesMatch "^(config\.php|config\.example\.php|\.env)$">
   Require all denied
-</Files>
+</FilesMatch>
+
 <IfModule mod_rewrite.c>
   RewriteEngine On
   RewriteRule ^(database|includes)/ - [F,L]
