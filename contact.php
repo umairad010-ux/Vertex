@@ -3,6 +3,7 @@ declare(strict_types=1);
 $configPath = __DIR__ . '/config.php';
 if (is_file($configPath)) { require_once __DIR__ . '/includes/bootstrap.php'; }
 elseif (session_status() !== PHP_SESSION_ACTIVE) { session_set_cookie_params(['httponly'=>true,'secure'=>!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off','samesite'=>'Lax','path'=>'/']); session_start(); }
+if (!function_exists('h')) { function h(string $value): string { return htmlspecialchars($value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8'); } }
 if (empty($_SESSION['csrf'])) $_SESSION['csrf'] = bin2hex(random_bytes(32));
 $feedback = ''; $feedbackType = '';
 if (isset($_GET['sent'])) { $feedback='Thank you. Your enquiry has been received and saved.'; $feedbackType='success'; }
