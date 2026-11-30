@@ -7,3 +7,5 @@
 
 /* Footer admin access button */
 .footer-login{display:inline-flex;align-items:center;gap:10px;border:1px solid rgba(255,255,255,.22);padding:10px 15px;color:#fff!important;font-size:10px;font-weight:700;letter-spacing:.06em;text-decoration:none;transition:background .2s,border-color .2s}.footer-login span{color:var(--orange)}.footer-login:hover{background:var(--orange);border-color:var(--orange)}.footer-login:hover span{color:#fff}
+
+.form-feedback{padding:14px 16px;margin-bottom:18px;font-size:13px;line-height:1.6;border:1px solid transparent}.form-feedback.success{background:#e8f5ed;border-color:#b8dfc7;color:#236a3d}.form-feedback.error{background:#fff0ed;border-color:#f3c5bb;color:#a33a22}.honeypot{position:absolute!important;left:-10000px!important;width:1px!important;height:1px!important;overflow:hidden!important}
