@@ -1,0 +1,57 @@
+<?php
+declare(strict_types=1);
+
+if (session_status() !== PHP_SESSION_ACTIVE) {
+    $secure = !empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off';
+    session_set_cookie_params([
+        'httponly' => true,
+        'secure' => $secure,
+        'samesite' => 'Lax',
+        'path' => '/',
+    ]);
+    session_start();
+}
+
+$configPath = dirname(__DIR__) . '/config.php';
+if (!is_file($configPath)) {
+    http_response_code(503);
+    exit('Website setup is incomplete. Please add the database configuration file.');
+}
+$config = require $configPath;
+
+function db(): PDO {
+    static $pdo = null;
+    global $config;
+    if ($pdo instanceof PDO) return $pdo;
+    $dsn = 'mysql:host=' . $config['db_host'] . ';dbname=' . $config['db_name'] . ';charset=utf8mb4';
+    $pdo = new PDO($dsn, $config['db_user'], $config['db_pass'], [
+        PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+        PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+        PDO::ATTR_EMULATE_PREPARES => false,
+    ]);
+    return $pdo;
+}
+
+function h(string $value): string {
+    return htmlspecialchars($value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+}
+
+function csrf_token(): string {
+    if (empty($_SESSION['csrf'])) $_SESSION['csrf'] = bin2hex(random_bytes(32));
+    return $_SESSION['csrf'];
+}
+
+function csrf_check(): void {
+    $token = $_POST['csrf'] ?? '';
+    if (!is_string($token) || !hash_equals($_SESSION['csrf'] ?? '', $token)) {
+        http_response_code(419);
+        exit('Session expired. Please go back and try again.');
+    }
+}
+
+function admin_required(): void {
+    if (empty($_SESSION['admin_id'])) {
+        header('Location: login.php');
+        exit;
+    }
+}
