@@ -1,7 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 794 794" fill="none">
-  <path fill="#F15A24" d="M327 104 406 41V615L327 207V104Z"/>
-  <path fill="#35434C" d="M249 278 327 215V513L249 410V278Z"/>
-  <path fill="#20252B" d="M432 93 532 181V448L463 369V135L432 107V560V93Z"/>
-  <path fill="#F15A24" d="M121 411H218L430 722 357 784 121 411Z"/>
-  <path fill="#20252B" d="M654 411H558L431 704 501 769 654 411Z"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 794 794">
+<rect width="794" height="794" fill="#fff"/>
+<!-- Faithfully traced from the user's supplied Vertex mark -->
+<path fill="#F15A24" d="M327 101 405 44V599L395 612 327 207V101Z"/>
+<path fill="#3F4B55" d="M250 278 327 215V513L250 410V278Z"/>
+<path fill="#20252B" d="M433 94 532 182V448L507 447V192L462 151V516L433 556V94Z"/>
+<path fill="#F15A24" d="M122 412H218L430 719 357 783 122 412Z"/>
+<path fill="#20252B" d="M652 412H561L430 703 501 770 652 412Z"/>
 </svg>
