@@ -1,0 +1,71 @@
+<?php
+declare(strict_types=1);
+$pageTitle = 'Vertex Construction & Engineering | Built With Purpose';
+$services = [
+ ['01','Construction & Civil Works','From foundations to finishing, we deliver dependable structures built for the long term.'],
+ ['02','Architectural Design','Thoughtful design that balances form, function, detail and the way people live.'],
+ ['03','Engineering & Planning','Practical engineering, clear planning and disciplined project coordination.'],
+ ['04','Renovation & Fit-outs','We transform existing spaces with considered upgrades and quality craftsmanship.'],
+];
+$projects = [
+ ['Commercial','Commercial spaces','https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1000&q=85'],
+ ['Residential','Modern residences','https://images.unsplash.com/photo-1600607914540-4e6f5f2b1a9a?auto=format&fit=crop&w=1000&q=85'],
+ ['Infrastructure','Built environment','https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=1000&q=85'],
+];
+?>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Vertex Construction & Engineering — construction, architectural design and engineering, delivered with precision and purpose.">
+  <meta name="theme-color" content="#171b20">
+  <title><?= htmlspecialchars($pageTitle, ENT_QUOTES, 'UTF-8') ?></title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="#home" aria-label="Vertex Construction and Engineering home">
+    <img src="assets/img/vertex-mark.svg" alt="Vertex logo">
+    <span class="brand-name">VERTEX <small>CONSTRUCTION &amp; ENGINEERING</small></span>
+  </a>
+  <button class="menu-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="Toggle navigation"><span></span><span></span></button>
+  <nav id="main-nav" class="main-nav">
+    <a href="#home">Home</a><a href="#about">About</a><a href="#services">Services</a><a href="#projects">Projects</a>
+    <a class="nav-cta" href="#contact">Let's Build <span>↗</span></a>
+  </nav>
+</header>
+<main>
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <p class="eyebrow"><span class="orange-line"></span> BUILT ON VISION. ENGINEERED TO LAST.</p>
+    <h1>We shape spaces.<br><span>We build futures.</span></h1>
+    <p class="hero-copy">Construction and engineering that bring bold ideas to life—with precision, integrity and purpose at every step.</p>
+    <div class="hero-actions"><a href="#projects" class="button button-orange">Explore our work <span>↗</span></a><a href="#services" class="text-link">Discover what we do <span>↓</span></a></div>
+    <div class="hero-proof"><div class="proof-mark">V</div><span>One team. From concept<br>to completion.</span></div>
+  </div>
+  <div class="hero-side-label">CONSTRUCTION&nbsp; / &nbsp;ENGINEERING&nbsp; / &nbsp;DESIGN</div>
+</section>
+<section class="intro section" id="about">
+  <div class="section-kicker">01 / WHO WE ARE</div>
+  <div class="intro-body"><h2>Built around <span>your vision.</span><br>Driven by our craft.</h2><p>At Vertex, we bring construction, design and engineering together under one roof. We believe every project deserves clear communication, careful planning and a commitment to doing things right.</p><a class="underlined-link" href="#contact">Meet the team <span>↗</span></a></div>
+</section>
+<section class="services section" id="services">
+  <div class="section-head"><div><div class="section-kicker">02 / WHAT WE DO</div><h2>Expertise that<br><span>moves you forward.</span></h2></div><p>One trusted partner. A complete set of capabilities to make your project happen.</p></div>
+  <div class="service-grid"><?php foreach ($services as $service): ?><article class="service-card"><span class="service-number"><?= htmlspecialchars($service[0]) ?></span><div class="service-icon">↗</div><h3><?= htmlspecialchars($service[1]) ?></h3><p><?= htmlspecialchars($service[2]) ?></p><a href="#contact" aria-label="Discuss <?= htmlspecialchars($service[1]) ?>">Explore <span>↗</span></a></article><?php endforeach; ?></div>
+</section>
+<section class="projects section" id="projects">
+  <div class="section-head"><div><div class="section-kicker">03 / SELECTED WORK</div><h2>Made to make<br><span>an impact.</span></h2></div><p>Every detail matters. Every project is a chance to create something enduring.</p></div>
+  <div class="project-grid"><?php foreach ($projects as $i=>$project): ?><article class="project-card"><div class="project-image"><img src="<?= htmlspecialchars($project[2], ENT_QUOTES, 'UTF-8') ?>" alt="<?= htmlspecialchars($project[1]) ?>" loading="lazy"><span class="project-arrow">↗</span></div><div class="project-meta"><span><?= htmlspecialchars($project[0]) ?></span><h3><?= htmlspecialchars($project[1]) ?></h3></div></article><?php endforeach; ?></div>
+  <p class="portfolio-note">Portfolio imagery shown for visual direction. Replace with Vertex project photography as work is documented.</p>
+</section>
+<section class="statement"><div class="statement-symbol">V</div><p>Good work isn't just<br>what we <span>build.</span> It's how we build it.</p><a href="#contact" class="button button-light">Start a conversation <span>↗</span></a></section>
+<section class="contact section" id="contact"><div class="section-kicker">04 / YOUR PROJECT STARTS HERE</div><div class="contact-wrap"><div><h2>Let's build<br><span>something great.</span></h2><p>Have a project in mind? Tell us what you're looking to build. Our team will be in touch.</p></div><form class="contact-form" action="mailto:hello@vertexconstruction.example" method="post" enctype="text/plain"><label>Your name<input type="text" name="name" placeholder="Full name" required></label><label>Email or phone<input type="text" name="contact" placeholder="How can we reach you?" required></label><label>Tell us about your project<textarea name="message" rows="3" placeholder="A few details about your project..."></textarea></label><button class="button button-orange" type="submit">Send project enquiry <span>↗</span></button><small>Demo contact form — connect a PHP form handler before launch.</small></form></div></section>
+</main>
+<footer class="footer"><div class="footer-brand"><img src="assets/img/vertex-mark.svg" alt=""><span>VERTEX <small>CONSTRUCTION &amp; ENGINEERING</small></span></div><span>Built with purpose. © <?= date('Y') ?> Vertex.</span><a href="#home">Back to top ↑</a></footer>
+<script src="assets/js/main.js"></script>
+</body></html>
