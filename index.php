@@ -34,8 +34,8 @@ $projects = [
   </a>
   <button class="menu-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="Toggle navigation"><span></span><span></span></button>
   <nav id="main-nav" class="main-nav">
-    <a href="#home">Home</a><a href="#about">About</a><a href="#services">Services</a><a href="#projects">Projects</a>
-    <a class="nav-cta" href="#contact">Let's Build <span>↗</span></a>
+    <a href="#home">Home</a><a href="about.php">About</a><a href="services.php">Services</a><a href="projects.php">Projects</a>
+    <a class="nav-cta" href="contact.php">Let's Build <span>↗</span></a>
   </nav>
 </header>
 <main>
@@ -45,14 +45,14 @@ $projects = [
     <p class="eyebrow"><span class="orange-line"></span> BUILT ON VISION. ENGINEERED TO LAST.</p>
     <h1>We shape spaces.<br><span>We build futures.</span></h1>
     <p class="hero-copy">Construction and engineering that bring bold ideas to life—with precision, integrity and purpose at every step.</p>
-    <div class="hero-actions"><a href="#projects" class="button button-orange">Explore our work <span>↗</span></a><a href="#services" class="text-link">Discover what we do <span>↓</span></a></div>
+    <div class="hero-actions"><a href="projects.php" class="button button-orange">Explore our work <span>↗</span></a><a href="#services" class="text-link">Discover what we do <span>↓</span></a></div>
     <div class="hero-proof"><div class="proof-mark">V</div><span>One team. From concept<br>to completion.</span></div>
   </div>
   <div class="hero-side-label">CONSTRUCTION&nbsp; / &nbsp;ENGINEERING&nbsp; / &nbsp;DESIGN</div>
 </section>
 <section class="intro section" id="about">
   <div class="section-kicker">01 / WHO WE ARE</div>
-  <div class="intro-body"><h2>Built around <span>your vision.</span><br>Driven by our craft.</h2><p>At Vertex, we bring construction, design and engineering together under one roof. We believe every project deserves clear communication, careful planning and a commitment to doing things right.</p><a class="underlined-link" href="#contact">Meet the team <span>↗</span></a></div>
+  <div class="intro-body"><h2>Built around <span>your vision.</span><br>Driven by our craft.</h2><p>At Vertex, we bring construction, design and engineering together under one roof. We believe every project deserves clear communication, careful planning and a commitment to doing things right.</p><a class="underlined-link" href="about.php">Meet the team <span>↗</span></a></div>
 </section>
 <section class="services section" id="services">
   <div class="section-head"><div><div class="section-kicker">02 / WHAT WE DO</div><h2>Expertise that<br><span>moves you forward.</span></h2></div><p>One trusted partner. A complete set of capabilities to make your project happen.</p></div>
@@ -63,7 +63,7 @@ $projects = [
   <div class="project-grid"><?php foreach ($projects as $i=>$project): ?><article class="project-card"><div class="project-image"><img src="<?= htmlspecialchars($project[2], ENT_QUOTES, 'UTF-8') ?>" alt="<?= htmlspecialchars($project[1]) ?>" loading="lazy"><span class="project-arrow">↗</span></div><div class="project-meta"><span><?= htmlspecialchars($project[0]) ?></span><h3><?= htmlspecialchars($project[1]) ?></h3></div></article><?php endforeach; ?></div>
   <p class="portfolio-note">Portfolio imagery shown for visual direction. Replace with Vertex project photography as work is documented.</p>
 </section>
-<section class="statement"><div class="statement-symbol">V</div><p>Good work isn't just<br>what we <span>build.</span> It's how we build it.</p><a href="#contact" class="button button-light">Start a conversation <span>↗</span></a></section>
+<section class="statement"><div class="statement-symbol">V</div><p>Good work isn't just<br>what we <span>build.</span> It's how we build it.</p><a href="contact.php" class="button button-light">Start a conversation <span>↗</span></a></section>
 <section class="contact section" id="contact"><div class="section-kicker">04 / YOUR PROJECT STARTS HERE</div><div class="contact-wrap"><div><h2>Let's build<br><span>something great.</span></h2><p>Have a project in mind? Tell us what you're looking to build. Our team will be in touch.</p></div><form class="contact-form" action="mailto:hello@vertexconstruction.example" method="post" enctype="text/plain"><label>Your name<input type="text" name="name" placeholder="Full name" required></label><label>Email or phone<input type="text" name="contact" placeholder="How can we reach you?" required></label><label>Tell us about your project<textarea name="message" rows="3" placeholder="A few details about your project..."></textarea></label><button class="button button-orange" type="submit">Send project enquiry <span>↗</span></button><small>Demo contact form — connect a PHP form handler before launch.</small></form></div></section>
 </main>
 <footer class="footer"><div class="footer-brand"><img src="assets/img/vertex-mark.svg" alt=""><span>VERTEX <small>CONSTRUCTION &amp; ENGINEERING</small></span></div><span>Built with purpose. © <?= date('Y') ?> Vertex.</span><a href="#home">Back to top ↑</a></footer>
