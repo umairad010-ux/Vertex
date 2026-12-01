@@ -1,5 +1,16 @@
 <?php
 declare(strict_types=1);
+
+// Start a secure session for the homepage enquiry form (supports HTTPS behind hosting proxies).
+$isHttps = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
+    || (strtolower((string)($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '')) === 'https')
+    || (strpos((string)($_SERVER['HTTP_CF_VISITOR'] ?? ''), '"scheme":"https"') !== false);
+if (session_status() !== PHP_SESSION_ACTIVE) {
+    session_set_cookie_params(['httponly'=>true,'secure'=>$isHttps,'samesite'=>'Lax','path'=>'/']);
+    session_start();
+}
+if (empty($_SESSION['csrf'])) $_SESSION['csrf'] = bin2hex(random_bytes(32));
+$homeFormFeedback = isset($_GET['sent']) ? 'Thanks — your enquiry has been sent. Our team will follow up.' : '';
 $pageTitle = 'Vertex Construction & Engineering | Built With Purpose';
 $services = [
  ['01','Construction & Civil Works','From foundations to finishing, we deliver dependable structures built for the long term.'],
@@ -64,7 +75,7 @@ $projects = [
   <p class="portfolio-note">Portfolio imagery shown for visual direction. Replace with Vertex project photography as work is documented.</p>
 </section>
 <section class="statement"><div class="statement-symbol">V</div><p>Good work isn't just<br>what we <span>build.</span> It's how we build it.</p><a href="contact.php" class="button button-light">Start a conversation <span>↗</span></a></section>
-<section class="contact section" id="contact"><div class="section-kicker">04 / YOUR PROJECT STARTS HERE</div><div class="contact-wrap"><div><h2>Let's build<br><span>something great.</span></h2><p>Have a project in mind? Tell us what you're looking to build. Our team will be in touch.</p></div><form class="contact-form" action="mailto:hello@vertexconstruction.example" method="post" enctype="text/plain"><label>Your name<input type="text" name="name" placeholder="Full name" required></label><label>Email or phone<input type="text" name="contact" placeholder="How can we reach you?" required></label><label>Tell us about your project<textarea name="message" rows="3" placeholder="A few details about your project..."></textarea></label><button class="button button-orange" type="submit">Send project enquiry <span>↗</span></button><small>Demo contact form — connect a PHP form handler before launch.</small></form></div></section>
+<section class="contact section" id="contact"><div class="section-kicker">04 / YOUR PROJECT STARTS HERE</div><div class="contact-wrap"><div><h2>Let's build<br><span>something great.</span></h2><p>Have a project in mind? Tell us what you're looking to build. Our team will be in touch.</p></div><form class="contact-form" action="contact.php" method="post"><input type="hidden" name="csrf" value="<?= htmlspecialchars($_SESSION['csrf'], ENT_QUOTES, 'UTF-8') ?>"><input type="hidden" name="return_to" value="home"><label class="honeypot" aria-hidden="true">Leave empty<input name="website" tabindex="-1" autocomplete="off"></label><?php if ($homeFormFeedback): ?><div class="form-feedback success" role="status" aria-live="polite"><?= htmlspecialchars($homeFormFeedback, ENT_QUOTES, 'UTF-8') ?></div><?php endif; ?><label>Your name<input type="text" name="name" maxlength="150" placeholder="Full name" autocomplete="name" required></label><label>Email or phone<input type="text" name="contact" maxlength="180" placeholder="How can we reach you?" autocomplete="email" required></label><label>Tell us about your project<textarea name="details" rows="3" maxlength="5000" placeholder="A few details about your project..."></textarea></label><button class="button button-orange" type="submit">Send project enquiry <span>↗</span></button><small>We save your enquiry securely so our team can respond. Please don't include sensitive personal or financial information.</small></form></div></section>
 </main>
 <footer class="footer"><div class="footer-brand"><img src="assets/img/vertex-mark.svg" alt=""><span>VERTEX <small>CONSTRUCTION &amp; ENGINEERING</small></span></div><span>Built with purpose. © <?= date('Y') ?> Vertex.</span><a class="footer-login" href="admin/login.php">Admin Login <span>↗</span></a><a href="#home">Back to top ↑</a></footer>
 <script src="assets/js/main.js"></script>
