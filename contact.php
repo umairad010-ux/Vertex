@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 $configPath=__DIR__.'/config.php';
 if(is_file($configPath)){require_once __DIR__.'/includes/bootstrap.php';}
-elseif(session_status()!==PHP_SESSION_ACTIVE){session_set_cookie_params(['httponly'=>true,'secure'=>!empty($_SERVER['HTTPS'])&&$_SERVER['HTTPS']!=='off','samesite'=>'Lax','path'=>'/']);session_start();}
+elseif(session_status()!==PHP_SESSION_ACTIVE){$secure=(!empty($_SERVER['HTTPS'])&&$_SERVER['HTTPS']!=='off')||(strtolower((string)($_SERVER['HTTP_X_FORWARDED_PROTO']??''))==='https')||(strpos((string)($_SERVER['HTTP_CF_VISITOR']??''),'\"scheme\":\"https\"')!==false);session_set_cookie_params(['httponly'=>true,'secure'=>$secure,'samesite'=>'Lax','path'=>'/']);session_start();}
 if(!function_exists('h')){function h(string $value):string{return htmlspecialchars($value,ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8');}}
 if(empty($_SESSION['csrf']))$_SESSION['csrf']=bin2hex(random_bytes(32));
 $pageTitle='Contact | Vertex Construction & Engineering';
