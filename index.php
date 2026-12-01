@@ -28,11 +28,13 @@ $services = [
  ['03','Engineering & Planning','Practical engineering, clear planning and disciplined project coordination.'],
  ['04','Renovation & Fit-outs','We transform existing spaces with considered upgrades and quality craftsmanship.'],
 ];
+if($dbServices){$services=[];foreach($dbServices as $i=>$s)$services[]=[str_pad((string)($i+1),2,'0',STR_PAD_LEFT),$s['title'],$s['description']];}
 $projects = [
  ['Commercial','Commercial spaces','https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1000&q=85'],
  ['Residential','Modern residences','https://images.unsplash.com/photo-1600607914540-4e6f5f2b1a9a?auto=format&fit=crop&w=1000&q=85'],
  ['Infrastructure','Built environment','https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=1000&q=85'],
 ];
+if($dbProjects){$projects=[];foreach($dbProjects as $p)$projects[]=[($p['category']?:'Project'),$p['title'],$p['cover_image']];}
 ?>
 <!doctype html>
 <html lang="en">
@@ -63,7 +65,7 @@ $projects = [
 <section class="hero" id="home">
   <div class="hero-bg"></div>
   <div class="hero-content">
-    <p class="eyebrow"><span class="orange-line"></span> BUILT ON VISION. ENGINEERED TO LAST.</p>
+    <p class="eyebrow"><span class="orange-line"></span> <?= htmlspecialchars(strtoupper($companyTagline), ENT_QUOTES, 'UTF-8') ?></p>
     <h1>We shape spaces.<br><span>We build futures.</span></h1>
     <p class="hero-copy">Construction and engineering that bring bold ideas to life—with precision, integrity and purpose at every step.</p>
     <div class="hero-actions"><a href="projects.php" class="button button-orange">Explore our work <span>↗</span></a><a href="#services" class="text-link">Discover what we do <span>↓</span></a></div>
@@ -82,7 +84,7 @@ $projects = [
 <section class="projects section" id="projects">
   <div class="section-head"><div><div class="section-kicker">03 / SELECTED WORK</div><h2>Made to make<br><span>an impact.</span></h2></div><p>Every detail matters. Every project is a chance to create something enduring.</p></div>
   <div class="project-grid"><?php foreach ($projects as $i=>$project): ?><article class="project-card"><div class="project-image"><img src="<?= htmlspecialchars($project[2], ENT_QUOTES, 'UTF-8') ?>" alt="<?= htmlspecialchars($project[1]) ?>" loading="lazy"><span class="project-arrow">↗</span></div><div class="project-meta"><span><?= htmlspecialchars($project[0]) ?></span><h3><?= htmlspecialchars($project[1]) ?></h3></div></article><?php endforeach; ?></div>
-  <p class="portfolio-note">Portfolio imagery shown for visual direction. Replace with Vertex project photography as work is documented.</p>
+  <p class="portfolio-note"><?= $dbProjects?'Portfolio highlights are managed in the admin panel.':'Portfolio imagery shown for visual direction. Replace with Vertex project photography as work is documented.' ?></p>
 </section>
 <section class="statement"><div class="statement-symbol">V</div><p>Good work isn't just<br>what we <span>build.</span> It's how we build it.</p><a href="contact.php" class="button button-light">Start a conversation <span>↗</span></a></section>
 <section class="contact section" id="contact"><div class="section-kicker">04 / YOUR PROJECT STARTS HERE</div><div class="contact-wrap"><div><h2>Let's build<br><span>something great.</span></h2><p>Have a project in mind? Tell us what you're looking to build. Our team will be in touch.</p></div><form class="contact-form" action="/contact.php" method="post"><input type="hidden" name="csrf" value="<?= htmlspecialchars($_SESSION['csrf'], ENT_QUOTES, 'UTF-8') ?>"><input type="hidden" name="return_to" value="home"><label class="honeypot" aria-hidden="true">Leave empty<input name="website" tabindex="-1" autocomplete="off"></label><?php if ($homeFormFeedback): ?><div class="form-feedback success" role="status" aria-live="polite"><?= htmlspecialchars($homeFormFeedback, ENT_QUOTES, 'UTF-8') ?></div><?php endif; ?><?php if ($homeFormError): ?><div class="form-feedback error" role="alert" aria-live="assertive"><?= htmlspecialchars($homeFormError, ENT_QUOTES, 'UTF-8') ?></div><?php endif; ?><label>Your name<input type="text" name="name" maxlength="150" placeholder="Full name" autocomplete="name" required></label><label>Email or phone<input type="text" name="contact" maxlength="180" placeholder="How can we reach you?" autocomplete="email" required></label><label>Tell us about your project<textarea name="details" rows="3" maxlength="5000" placeholder="A few details about your project..."></textarea></label><button class="button button-orange" type="submit">Send project enquiry <span>↗</span></button><small>We save your enquiry securely so our team can respond. Please don't include sensitive personal or financial information.</small></form></div></section>
