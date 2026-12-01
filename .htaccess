@@ -1,9 +1,10 @@
 Options -Indexes
 
-<FilesMatch "^(config\\.php|config\\.example\\.php|\\.env|\\.htaccess|README\\.md)$">
+# Block direct access to private config and dotfiles.
+<FilesMatch "^(config\.php|config\.example\.php|\.env|\.htaccess|README\.md)$">
  Require all denied
 </FilesMatch>
 <IfModule mod_rewrite.c>
  RewriteEngine On
- RewriteRule ^(database|includes|\\.git|\\.github)/ - [F,L]
+ RewriteRule ^(database|includes|\.git|\.github)/ - [F,L]
 </IfModule>
