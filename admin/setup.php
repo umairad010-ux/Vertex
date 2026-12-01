@@ -2,7 +2,7 @@
 // One-time admin creator. Delete this file from hosting after setup.
 require_once __DIR__ . '/../includes/bootstrap.php';
 if ((int)db()->query('SELECT COUNT(*) FROM admins')->fetchColumn() > 0) { http_response_code(403); exit('Administrator setup is closed. Delete this setup file from hosting.'); }
-$error='';
+$cfg = require dirname(__DIR__) . '/config.php';\n$setupKey = (string)($cfg['setup_key'] ?? '');\n$providedKey = (string)($_GET['key'] ?? $_POST['setup_key'] ?? '');\nif ($setupKey === '' || $setupKey === 'REPLACE_WITH_LONG_RANDOM_SECRET' || !hash_equals($setupKey, $providedKey)) { http_response_code(403); exit('Setup is locked. Configure the setup key in config.php.'); }\n$error='';
 if($_SERVER['REQUEST_METHOD']==='POST'){
  csrf_check();
  $email=strtolower(trim((string)($_POST['email']??'')));
@@ -14,4 +14,4 @@ if($_SERVER['REQUEST_METHOD']==='POST'){
   catch(PDOException $e){$error='Could not create account. Check the database setup.';}
  }
 }
-?><!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Initial Admin Setup · Vertex</title><link rel="stylesheet" href="assets/admin.css"></head><body class="login-page"><form class="login-card" method="post"><img src="../assets/img/vertex-mark.svg" alt="Vertex"><p class="kicker">ONE-TIME SETUP</p><h1>Create admin</h1><?php if($error): ?><p class="error" role="alert"><?= h($error) ?></p><?php endif; ?><input type="hidden" name="csrf" value="<?= h(csrf_token()) ?>"><label>Admin email<input type="email" name="email" autocomplete="email" maxlength="190" required></label><label>Strong password (12+ chars)<input type="password" name="password" minlength="12" autocomplete="new-password" required></label><button type="submit" class="login-button">Create admin</button><small>Remove this installer after creating your account.</small></form></body></html>
+?><!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Initial Admin Setup · Vertex</title><link rel="stylesheet" href="assets/admin.css"></head><body class="login-page"><form class="login-card" method="post"><img src="../assets/img/vertex-mark.svg" alt="Vertex"><p class="kicker">ONE-TIME SETUP</p><h1>Create admin</h1><?php if($error): ?><p class="error" role="alert"><?= h($error) ?></p><?php endif; ?><input type="hidden" name="csrf" value="<?= h(csrf_token()) ?>"><input type="hidden" name="setup_key" value="<?= h($setupKey) ?>"><label>Admin email<input type="email" name="email" autocomplete="email" maxlength="190" required></label><label>Strong password (12+ chars)<input type="password" name="password" minlength="12" autocomplete="new-password" required></label><button type="submit" class="login-button">Create admin</button><small>Remove this installer after creating your account.</small></form></body></html>
