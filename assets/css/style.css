@@ -79,3 +79,8 @@ body:has(.hero) .menu-toggle span{background:#fff}
 }
 .brand img{width:48px;height:48px}
 .footer-brand img{width:38px;height:38px;padding:4px}
+
+/* Hero eyebrow clearance: prevent tagline from sitting under the header brand */
+.hero-content{padding-top:170px}
+@media(max-width:900px){.hero-content{padding-top:155px}}
+@media(max-width:640px){.hero-content{padding-top:145px}}
