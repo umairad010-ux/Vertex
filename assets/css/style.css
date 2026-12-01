@@ -67,3 +67,15 @@ body:has(.hero) .menu-toggle span{background:#fff}
  body:has(.hero) .main-nav>a:not(.nav-cta){color:#fff}
  .menu-toggle span{background:var(--ink)}
 }
+
+
+/* Logo contrast fix: preserve the original two-tone mark on dark hero/footer */
+.brand img,.footer-brand img{
+  background:#fff;
+  padding:5px;
+  border-radius:4px;
+  object-fit:contain;
+  flex:0 0 auto;
+}
+.brand img{width:48px;height:48px}
+.footer-brand img{width:38px;height:38px;padding:4px}
