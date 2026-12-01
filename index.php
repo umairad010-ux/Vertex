@@ -18,6 +18,10 @@ $homeFormError = isset($_GET['error']) ? match ($_GET['error']) {
     default => 'We could not send your enquiry right now. Please try again later.',
 } : '';
 $pageTitle = 'Vertex Construction & Engineering | Built With Purpose';
+$siteSettings=[];$dbServices=[];$dbTestimonials=[];$dbProjects=[];
+if(is_file(__DIR__.'/config.php')){try{$cfg=require __DIR__.'/config.php';$pdo=new PDO('mysql:host='.$cfg['db_host'].';dbname='.$cfg['db_name'].';charset=utf8mb4',$cfg['db_user'],$cfg['db_pass'],[PDO::ATTR_ERRMODE=>PDO::ERRMODE_EXCEPTION,PDO::ATTR_DEFAULT_FETCH_MODE=>PDO::FETCH_ASSOC]);foreach($pdo->query('SELECT setting_key,setting_value FROM settings')->fetchAll() as $v)$siteSettings[$v['setting_key']]=$v['setting_value'];$dbServices=$pdo->query('SELECT title,description FROM services WHERE active=1 ORDER BY sort_order,id LIMIT 8')->fetchAll();$dbTestimonials=$pdo->query('SELECT client_name,client_role,quote FROM testimonials WHERE active=1 ORDER BY sort_order,id DESC LIMIT 6')->fetchAll();$dbProjects=$pdo->query("SELECT title,category,cover_image FROM projects WHERE status='published' AND cover_image<>'' ORDER BY featured DESC,created_at DESC LIMIT 3")->fetchAll();}catch(Throwable $e){error_log('Homepage CMS load failed: '.$e->getMessage());}}
+$companyName=$siteSettings['company_name']??'Vertex Construction & Engineering';$companyTagline=$siteSettings['company_tagline']??'Built on vision. Engineered to last.';
+
 $services = [
  ['01','Construction & Civil Works','From foundations to finishing, we deliver dependable structures built for the long term.'],
  ['02','Architectural Design','Thoughtful design that balances form, function, detail and the way people live.'],
