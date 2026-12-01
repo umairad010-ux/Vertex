@@ -47,9 +47,9 @@ if($dbProjects){$projects=[];foreach($dbProjects as $p)$projects[]=[($p['categor
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/style.css?v=20261201-theme1">
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2">
-  <link rel="shortcut icon" href="/favicon.svg?v=2">
-  <link rel="apple-touch-icon" href="/favicon.svg?v=2">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3">
+  <link rel="shortcut icon" href="/favicon.svg?v=3">
+  <link rel="apple-touch-icon" href="/favicon.svg?v=3">
   <meta name="theme-color" content="#22292E">
 </head>
 <body>
