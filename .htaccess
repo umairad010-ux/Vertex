@@ -1,11 +1,9 @@
 Options -Indexes
 
-# Block private configuration and environment files.
-<FilesMatch "^(config\.php|config\.example\.php|\.env)$">
-  Require all denied
+<FilesMatch "^(config\\.php|config\\.example\\.php|\\.env|\\.htaccess|README\\.md)$">
+ Require all denied
 </FilesMatch>
-
 <IfModule mod_rewrite.c>
-  RewriteEngine On
-  RewriteRule ^(database|includes)/ - [F,L]
+ RewriteEngine On
+ RewriteRule ^(database|includes|\\.git|\\.github)/ - [F,L]
 </IfModule>
