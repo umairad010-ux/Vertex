@@ -2,7 +2,7 @@
 declare(strict_types=1);
 
 if (session_status() !== PHP_SESSION_ACTIVE) {
-    $secure = !empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off';
+    $secure = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')\n        || (strtolower((string)($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '')) === 'https')\n        || (strpos((string)($_SERVER['HTTP_CF_VISITOR'] ?? ''), '\"scheme\":\"https\"') !== false);
     session_set_cookie_params([
         'httponly' => true,
         'secure' => $secure,
