@@ -13,3 +13,5 @@ body{background:#F7F8F9;color:#22292E;font-family:'Inter','Segoe UI',system-ui,s
 .action-button,.login-button,.admin-main button:not(.secondary-button):not(.danger-button){background:#FF5900}
 .action-button:hover,.login-button:hover{background:#E04E00}
 :focus-visible{outline:2px solid #FF5900;outline-offset:2px}
+
+.gallery-preview{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}.gallery-preview img{width:130px;height:95px;object-fit:cover;background:#eef0f2;border:1px solid #DCE1E6;border-radius:4px}.cover-preview{width:min(100%,520px);height:auto;max-height:280px;object-fit:contain;background:#f2f3f4;border:1px solid #DCE1E6;border-radius:4px}
