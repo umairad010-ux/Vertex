@@ -84,3 +84,13 @@ body:has(.hero) .menu-toggle span{background:#fff}
 .hero-content{padding-top:170px}
 @media(max-width:900px){.hero-content{padding-top:155px}}
 @media(max-width:640px){.hero-content{padding-top:145px}}
+
+/* CMS testimonials */
+.testimonials{background:#F7F8F9}
+.testimonial-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.testimonial-card{background:#fff;border:1px solid #DCE1E6;padding:26px}
+.testimonial-card .quote-mark{font-size:36px;color:#FF5900;line-height:1}
+.testimonial-card p{font-size:13px;line-height:1.8;color:#5A656E}
+.testimonial-card strong{display:block;margin-top:20px;font-size:12px}
+.testimonial-card small{display:block;margin-top:5px;color:#737d85;font-size:11px}
+@media(max-width:800px){.testimonial-grid{grid-template-columns:1fr}}
