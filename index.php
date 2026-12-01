@@ -42,12 +42,15 @@ if($dbProjects){$projects=[];foreach($dbProjects as $p)$projects[]=[($p['categor
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Vertex Construction & Engineering — construction, architectural design and engineering, delivered with precision and purpose.">
-  <meta name="theme-color" content="#171b20">
   <title><?= htmlspecialchars($pageTitle, ENT_QUOTES, 'UTF-8') ?></title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg"><link rel="apple-touch-icon" href="assets/img/vertex-mark.svg"><link rel="stylesheet" href="assets/css/style.css?v=20261201-theme1">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261201-theme1">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2">
+  <link rel="shortcut icon" href="/favicon.svg?v=2">
+  <link rel="apple-touch-icon" href="/favicon.svg?v=2">
+  <meta name="theme-color" content="#22292E">
 </head>
 <body>
 <header class="site-header">
