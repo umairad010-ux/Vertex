@@ -57,3 +57,7 @@ function admin_required(): void {
         exit;
     }
 }
+
+function developer_required(): void {
+    if (empty($_SESSION['developer_id'])) { header('Location: login.php'); exit; }
+}
