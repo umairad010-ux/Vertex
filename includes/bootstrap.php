@@ -52,10 +52,29 @@ function csrf_check(): void {
 }
 
 function admin_required(): void {
-    if (empty($_SESSION['admin_id'])) {
+    // Developers have the same website-management permissions as administrators.
+    if (empty($_SESSION['admin_id']) && empty($_SESSION['developer_id'])) {
         header('Location: login.php');
         exit;
     }
+}
+
+function team_required(?string $role = null): void {
+    $allowed = ['site_supervisor', 'engineer', 'labour'];
+    $current = (string)($_SESSION['team_role'] ?? '');
+    if (empty($_SESSION['team_id']) || !in_array($current, $allowed, true) || ($role !== null && $current !== $role)) {
+        header('Location: ../admin/login.php');
+        exit;
+    }
+}
+
+function team_dashboard_path(string $role): string {
+    $paths = [
+        'site_supervisor' => 'site-supervisor.php',
+        'engineer' => 'engineer.php',
+        'labour' => 'labour.php',
+    ];
+    return $paths[$role] ?? 'login.php';
 }
 
 function developer_required(): void {
