@@ -42,9 +42,9 @@ if ($servicesDB) {
 <meta name="description" content="Explore Vertex Construction & Engineering services: residential and commercial construction, architectural design, engineering, interior design and renovations in Islamabad and Rawalpindi. Established 1986.">
 <title><?= htmlspecialchars($pageTitle) ?></title>
 <link rel="stylesheet" href="assets/css/style.css?v=20261201-theme1">
-<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3">
-<link rel="shortcut icon" href="/favicon.svg?v=3">
-<link rel="apple-touch-icon" href="/favicon.svg?v=3">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=4">
+<link rel="shortcut icon" href="/favicon.svg?v=4">
+<link rel="apple-touch-icon" href="/favicon.svg?v=4">
 <meta name="theme-color" content="#22292E">
 </head>
 <body>
