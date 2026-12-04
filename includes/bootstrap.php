@@ -52,12 +52,16 @@ function csrf_check(): void {
 }
 
 function is_developer_account(): bool {
-    return !empty($_SESSION['developer_id']) && empty($_SESSION['admin_id']);
+    // Show developer-only controls only in a clean Developer session.
+    return !empty($_SESSION['developer_id'])
+        && empty($_SESSION['admin_id'])
+        && empty($_SESSION['vendor_admin_id'])
+        && empty($_SESSION['team_id']);
 }
 
 function admin_required(): void {
     // Developers have the same website-management permissions as administrators.
-    if (empty($_SESSION['admin_id']) && empty($_SESSION['developer_id'])) {
+    if (empty($_SESSION['admin_id']) && empty($_SESSION['vendor_admin_id']) && empty($_SESSION['developer_id'])) {
         header('Location: login.php');
         exit;
     }
