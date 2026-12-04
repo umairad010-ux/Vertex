@@ -1,7 +1,7 @@
 <?php
 require_once __DIR__ . '/../includes/bootstrap.php';
 
-if (!empty($_SESSION['admin_id']) || !empty($_SESSION['developer_id'])) { header('Location: index.php'); exit; }
+if (!empty($_SESSION['admin_id']) || !empty($_SESSION['vendor_admin_id']) || !empty($_SESSION['developer_id'])) { header('Location: index.php'); exit; }
 if (!empty($_SESSION['team_id'])) {
     header('Location: ../team/' . team_dashboard_path((string)($_SESSION['team_role'] ?? '')));
     exit;
@@ -18,10 +18,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && !$error) {
 
     if ($admin && password_verify($password, $admin['password_hash'])) {
         session_regenerate_id(true);
-        unset($_SESSION['team_id'], $_SESSION['team_role'], $_SESSION['team_name']);
+        unset($_SESSION['team_id'], $_SESSION['team_role'], $_SESSION['team_name'], $_SESSION['team_email'], $_SESSION['vendor_admin_id'], $_SESSION['vendor_admin_email'], $_SESSION['vendor_admin_name']);
         $_SESSION['admin_id'] = (int)$admin['id'];
         $_SESSION['admin_email'] = $admin['email'];
-        unset($_SESSION['developer_id'], $_SESSION['developer_email']);
+        unset($_SESSION['developer_id'], $_SESSION['developer_email'], $_SESSION['developer_name']);
         $_SESSION['login_failures'] = 0;
         unset($_SESSION['login_block_until']);
         db()->prepare('UPDATE admins SET last_login=NOW() WHERE id=?')->execute([$admin['id']]);
@@ -31,12 +31,19 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && !$error) {
     $teamStmt = db()->prepare('SELECT id,name,email,password_hash,role FROM team_members WHERE email=? AND active=1 LIMIT 1');
     $teamStmt->execute([$email]);
     $member = $teamStmt->fetch();
-    $validRoles = ['developer', 'site_supervisor', 'engineer', 'labour'];
+    $validRoles = ['developer', 'vendor_admin', 'site_supervisor', 'engineer', 'labour'];
     if ($member && in_array($member['role'], $validRoles, true) && password_verify($password, $member['password_hash'])) {
         session_regenerate_id(true);
-        unset($_SESSION['admin_id'], $_SESSION['admin_email'], $_SESSION['developer_id'], $_SESSION['developer_email']);
+        unset($_SESSION['admin_id'], $_SESSION['admin_email'], $_SESSION['developer_id'], $_SESSION['developer_email'], $_SESSION['developer_name'], $_SESSION['vendor_admin_id'], $_SESSION['vendor_admin_email'], $_SESSION['vendor_admin_name']);
         $_SESSION['login_failures'] = 0;
         unset($_SESSION['login_block_until']);
+        if ($member['role'] === 'vendor_admin') {
+            $_SESSION['vendor_admin_id'] = (int)$member['id'];
+            $_SESSION['vendor_admin_email'] = $member['email'];
+            $_SESSION['vendor_admin_name'] = $member['name'];
+            db()->prepare('UPDATE team_members SET last_login=NOW() WHERE id=?')->execute([$member['id']]);
+            header('Location: index.php'); exit;
+        }
         if ($member['role'] === 'developer') {
             $_SESSION['developer_id'] = (int)$member['id'];
             $_SESSION['developer_email'] = $member['email'];
