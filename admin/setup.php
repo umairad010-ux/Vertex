@@ -21,7 +21,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     elseif (strlen($password) < 12) $error = 'Use a password with at least 12 characters.';
     else {
         try {
-            $stmt = db()->prepare('INSERT INTO team_members(email,password_hash,role === 'developer') VALUES(?,?)');
+            $stmt = db()->prepare('INSERT INTO team_members(email,password_hash) VALUES(?,?)');
             $stmt->execute([$email,password_hash($password,PASSWORD_DEFAULT)]);
             echo 'Administrator created. Delete admin/setup.php from your hosting now, then sign in.';
             exit;
