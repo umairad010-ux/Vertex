@@ -7,7 +7,7 @@ $projectStatus=['published'=>0,'draft'=>0];foreach(db()->query('SELECT status,CO
 $months=[];$now=new DateTimeImmutable('first day of this month');for($i=5;$i>=0;$i--){$d=$now->modify("-$i months");$months[$d->format('Y-m')]=['label'=>$d->format('M'),'n'=>0];}
 $monthly=db()->query("SELECT DATE_FORMAT(created_at,'%Y-%m') ym,COUNT(*) n FROM inquiries WHERE created_at>=DATE_FORMAT(DATE_SUB(CURRENT_DATE,INTERVAL 5 MONTH),'%Y-%m-01') GROUP BY ym")->fetchAll();foreach($monthly as $r)if(isset($months[$r['ym']]))$months[$r['ym']]['n']=(int)$r['n'];
 $maxMonth=max(1,max(array_column($months,'n')));$maxInquiry=max(1,max($inquiryStatus));$maxProject=max(1,max($projectStatus));
-?><!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Vertex Admin Dashboard</title><link rel="stylesheet" href="assets/admin.css?v=20261201-theme1">  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3">
+?><!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Vertex Admin Dashboard</title><link rel="stylesheet" href="assets/admin.css?v=20261204-premium">  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3">
   <link rel="shortcut icon" href="/favicon.svg?v=3">
   <link rel="apple-touch-icon" href="/favicon.svg?v=3">
   <meta name="theme-color" content="#22292E">
