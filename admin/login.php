@@ -24,7 +24,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && !$error) {
     if($fails>=5){$_SESSION['login_block_until']=time()+300;$error='Too many attempts. Wait five minutes before trying again.';}
     else $error='This email is not an administrator, or the password is incorrect.';
 }
-?><!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Admin Login · Vertex</title><link rel="stylesheet" href="assets/admin.css?v=20261204-premium">  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3">
+?><!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Admin Login · Vertex</title><link rel="stylesheet" href="assets/admin.css?v=20261204-mobile">  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3">
   <link rel="shortcut icon" href="/favicon.svg?v=3">
   <link rel="apple-touch-icon" href="/favicon.svg?v=3">
   <meta name="theme-color" content="#22292E">
