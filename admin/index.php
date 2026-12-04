@@ -12,7 +12,7 @@ foreach($chartValues as $i=>$m){$x=42+($chartCount>1?($i*496/($chartCount-1)):24
 $linePath='';foreach($chartPoints as $i=>$p)$linePath.=($i?' L ':'M ').round($p['x'],1).' '.round($p['y'],1);
 $areaPath=$linePath.' L 538 150 L 42 150 Z';
 $statusTotal=max(1,array_sum($inquiryStatus));$projectTotal=max(1,array_sum($projectStatus));
-?><!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Vertex Admin Dashboard</title><link rel="stylesheet" href="assets/admin.css?v=20261204-premium">  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3">
+?><!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Vertex Admin Dashboard</title><link rel="stylesheet" href="assets/admin.css?v=20261204-graphs">  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3">
   <link rel="shortcut icon" href="/favicon.svg?v=3">
   <link rel="apple-touch-icon" href="/favicon.svg?v=3">
   <meta name="theme-color" content="#22292E">
