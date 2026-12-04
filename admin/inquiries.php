@@ -2,7 +2,7 @@
 require_once __DIR__ . '/../includes/bootstrap.php'; admin_required();
 if($_SERVER['REQUEST_METHOD']==='POST'){csrf_check();$id=filter_var($_POST['id']??null,FILTER_VALIDATE_INT);$status=(string)($_POST['status']??'');if($id&&in_array($status,['new','contacted','closed'],true)){db()->prepare('UPDATE inquiries SET status=? WHERE id=?')->execute([$status,$id]);}header('Location: inquiries.php');exit;}
 $rows=db()->query('SELECT id,name,contact,project_type,message,status,created_at FROM inquiries ORDER BY created_at DESC')->fetchAll();
-?><!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Enquiries · Vertex Admin</title><link rel="stylesheet" href="assets/admin.css?v=20261204-premium">  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3">
+?><!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Enquiries · Vertex Admin</title><link rel="stylesheet" href="assets/admin.css?v=20261204-mobile">  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3">
   <link rel="shortcut icon" href="/favicon.svg?v=3">
   <link rel="apple-touch-icon" href="/favicon.svg?v=3">
   <meta name="theme-color" content="#22292E">
