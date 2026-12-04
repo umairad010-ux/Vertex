@@ -13,6 +13,7 @@ $pageTitle = 'About Vertex | Established 1986 | Islamabad & Rawalpindi';
   <link rel="shortcut icon" href="/favicon.svg?v=4">
   <link rel="apple-touch-icon" href="/favicon.svg?v=4">
   <meta name="theme-color" content="#22292E">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=4">
 </head>
 <body>
 <header class="site-header">
