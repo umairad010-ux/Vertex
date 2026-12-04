@@ -51,6 +51,10 @@ function csrf_check(): void {
     }
 }
 
+function is_developer_account(): bool {
+    return !empty($_SESSION['developer_id']);
+}
+
 function admin_required(): void {
     // Developers have the same website-management permissions as administrators.
     if (empty($_SESSION['admin_id']) && empty($_SESSION['developer_id'])) {
