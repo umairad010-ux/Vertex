@@ -9,9 +9,9 @@ $pageTitle = 'About Vertex | Established 1986 | Islamabad & Rawalpindi';
   <meta name="description" content="Established in 1986, Vertex Construction & Engineering provides residential and commercial construction, architectural design, engineering, interior design and renovation services in Islamabad and Rawalpindi, Pakistan.">
   <title><?= htmlspecialchars($pageTitle, ENT_QUOTES, 'UTF-8') ?></title>
   <link rel="stylesheet" href="assets/css/style.css?v=20261201-theme1">
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3">
-  <link rel="shortcut icon" href="/favicon.svg?v=3">
-  <link rel="apple-touch-icon" href="/favicon.svg?v=3">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=4">
+  <link rel="shortcut icon" href="/favicon.svg?v=4">
+  <link rel="apple-touch-icon" href="/favicon.svg?v=4">
   <meta name="theme-color" content="#22292E">
 </head>
 <body>
