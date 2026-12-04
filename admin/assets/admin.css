@@ -198,3 +198,27 @@ button,a,input,select,textarea{touch-action:manipulation}
   .chart-legend>div{grid-template-columns:8px 1fr auto;gap:6px}
 }
 @media(hover:none){.action-button:hover,.secondary-button:hover{transform:none}}
+
+/* Compact hamburger navigation on phones */
+.admin-menu-toggle{display:none}
+@media(max-width:680px){
+.admin-header{position:relative;inset:auto;width:100%;height:auto;min-height:0;padding:13px 15px;background:#20272c;display:grid;grid-template-columns:minmax(0,1fr) 44px;align-items:center;gap:0;z-index:100}
+.admin-brand{min-width:0;display:flex;align-items:center;gap:9px;padding:0;border:0}
+.admin-brand img{width:34px;height:34px;flex:0 0 34px}
+.admin-brand .brand-name{font-size:15px;letter-spacing:.14em}
+.admin-brand .brand-admin{margin-left:0;font-size:9px}
+.admin-menu-toggle{width:42px;height:42px;padding:10px;border:1px solid rgba(255,255,255,.2);border-radius:8px;background:rgba(255,255,255,.07);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;cursor:pointer}
+.admin-menu-toggle span{display:block;width:19px;height:2px;border-radius:2px;background:#fff;transition:transform .2s,opacity .2s}
+.admin-header.menu-open .admin-menu-toggle span:first-child{transform:translateY(7px) rotate(45deg)}
+.admin-header.menu-open .admin-menu-toggle span:nth-child(2){opacity:0}
+.admin-header.menu-open .admin-menu-toggle span:last-child{transform:translateY(-7px) rotate(-45deg)}
+.admin-nav-panel{display:none;grid-column:1/-1;width:100%;padding:14px 0 2px}
+.admin-header.menu-open .admin-nav-panel{display:block}
+.admin-sidebar-nav{width:100%;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px!important}
+.admin-sidebar-nav .sidebar-label{grid-column:1/-1;padding:2px 9px 5px}
+.admin-sidebar-nav a{min-width:0;min-height:42px;padding:10px 9px;gap:8px;font-size:12px!important;white-space:normal}
+.admin-sidebar-nav a span{font-size:12px;line-height:1.25}
+.sidebar-bottom{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:10px 0 0;padding-top:10px}
+.sidebar-bottom a{min-height:40px;padding:9px;font-size:11px!important}
+}
+@media(min-width:681px){.admin-nav-panel{display:contents}}
