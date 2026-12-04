@@ -77,7 +77,6 @@ if ($servicesDB) {
 <footer class="footer">
     <div class="footer-brand"><img src="assets/img/vertex-mark.svg" alt=""><span>VERTEX <small>CONSTRUCTION &amp; ENGINEERING</small></span></div>
     <span>Established 1986 · Islamabad &amp; Rawalpindi · © <?= date('Y') ?> Vertex.</span>
-    <a class="footer-login" href="admin/login.php">Admin Login <span>↗</span></a>
     <a href="#">Back to top ↑</a>
 </footer>
 <script src="assets/js/main.js"></script>
