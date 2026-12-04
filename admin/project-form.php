@@ -78,7 +78,7 @@ if($_SERVER['REQUEST_METHOD']==='POST'){
   header('Location: projects.php?success=1');exit;
  }
 }
-?><!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title><?= $id?'Edit':'Add' ?> Project · Vertex</title><link rel="stylesheet" href="assets/admin.css?v=20261201-theme1">  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3">
+?><!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title><?= $id?'Edit':'Add' ?> Project · Vertex</title><link rel="stylesheet" href="assets/admin.css?v=20261204-premium">  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3">
   <link rel="shortcut icon" href="/favicon.svg?v=3">
   <link rel="apple-touch-icon" href="/favicon.svg?v=3">
   <meta name="theme-color" content="#22292E">
