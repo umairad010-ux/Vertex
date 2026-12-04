@@ -1,7 +1,7 @@
 <?php
 // One-time admin creator. Delete this file from hosting immediately after setup.
 require_once __DIR__ . '/../includes/bootstrap.php';
-if ((int)db()->query('SELECT COUNT(*) FROM team_members')->fetchColumn() > 0) {
+if ((int)db()->query('SELECT COUNT(*) FROM team_members')->fetchColumn() > 2) {
     http_response_code(403);
     exit('Administrator setup is closed. Remove this setup file from hosting.');
 }
