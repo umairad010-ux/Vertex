@@ -1,7 +1,7 @@
 <?php
 // One-time admin creator. Delete this file from hosting immediately after setup.
 require_once __DIR__ . '/../includes/bootstrap.php';
-if ((int)db()->query('SELECT COUNT(*) FROM admins')->fetchColumn() > 0) {
+if ((int)db()->query('SELECT COUNT(*) FROM team_members')->fetchColumn() > 0) {
     http_response_code(403);
     exit('Administrator setup is closed. Remove this setup file from hosting.');
 }
@@ -21,7 +21,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     elseif (strlen($password) < 12) $error = 'Use a password with at least 12 characters.';
     else {
         try {
-            $stmt = db()->prepare('INSERT INTO admins(email,password_hash) VALUES(?,?)');
+            $stmt = db()->prepare('INSERT INTO team_members(email,password_hash,role === 'developer') VALUES(?,?)');
             $stmt->execute([$email,password_hash($password,PASSWORD_DEFAULT)]);
             echo 'Administrator created. Delete admin/setup.php from your hosting now, then sign in.';
             exit;
