@@ -31,7 +31,7 @@ if($_SERVER['REQUEST_METHOD']==='POST'){
 }
 $edit=null;if(isset($_GET['edit'])){$q=db()->prepare('SELECT * FROM services WHERE id=?');$q->execute([(int)$_GET['edit']]);$edit=$q->fetch()?:null;}
 $rows=db()->query('SELECT * FROM services ORDER BY sort_order ASC,id ASC')->fetchAll();
-?><!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Services · Vertex Admin</title><link rel="stylesheet" href="assets/admin.css">  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3">
+?><!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Services · Vertex Admin</title><link rel="stylesheet" href="assets/admin.css?v=20261204-premium">  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3">
   <link rel="shortcut icon" href="/favicon.svg?v=3">
   <link rel="apple-touch-icon" href="/favicon.svg?v=3">
   <meta name="theme-color" content="#22292E">
