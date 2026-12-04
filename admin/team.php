@@ -1,7 +1,7 @@
 <?php
 require_once __DIR__ . '/../includes/bootstrap.php';
 developer_required();
-$roles = ['developer'=>'Developer','site_supervisor'=>'Site Supervisor','engineer'=>'Engineer','labour'=>'Labour'];
+$roles = ['developer'=>'Developer','vendor_admin'=>'Vendor / Admin','site_supervisor'=>'Site Supervisor','engineer'=>'Engineer','labour'=>'Labour'];
 $error = '';
 $notice = '';
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
