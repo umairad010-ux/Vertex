@@ -42,7 +42,7 @@ if(isset($_GET['edit'])){$q=db()->prepare('SELECT * FROM testimonials WHERE id=?
 $rows=db()->query('SELECT * FROM testimonials ORDER BY FIELD(status,"pending","approved","rejected"),sort_order,id DESC')->fetchAll();
 ?>
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Testimonials · Vertex Admin</title><link rel="stylesheet" href="assets/admin.css?v=20261204-team">
-<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3"><link rel="shortcut icon" href="/favicon.svg?v=3"><link rel="apple-touch-icon" href="/favicon.svg?v=3"><meta name="theme-color" content="#22292E">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=4"><link rel="shortcut icon" href="/favicon.svg?v=4"><link rel="apple-touch-icon" href="/favicon.svg?v=4"><meta name="theme-color" content="#22292E">
 <style>
 .status-pill{display:inline-block;padding:5px 9px;border-radius:99px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
 .status-pending{background:#FFF1D6;color:#885600}.status-approved{background:#E1F5E8;color:#17643A}.status-rejected{background:#FCE4E4;color:#9A2929}
