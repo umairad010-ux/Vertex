@@ -52,7 +52,7 @@ function csrf_check(): void {
 }
 
 function is_developer_account(): bool {
-    return !empty($_SESSION['developer_id']);
+    return !empty($_SESSION['developer_id']) && empty($_SESSION['admin_id']);
 }
 
 function admin_required(): void {
