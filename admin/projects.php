@@ -2,7 +2,7 @@
 require_once __DIR__ . '/../includes/bootstrap.php';
 admin_required();
 $projects = db()->query('SELECT id,title,category,location,status,progress_status,featured,cover_image,created_at FROM projects ORDER BY created_at DESC')->fetchAll();
-?><?php $summary=['published'=>0,'draft'=>0,'featured'=>0]; foreach($projects as $item){if(isset($summary[$item['status']]))$summary[$item['status']]++;if($item['featured'])$summary['featured']++;} ?><!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Manage Projects · Vertex</title><link rel="stylesheet" href="assets/admin.css?v=20261204-mobile">  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3">
+?><?php $summary=['published'=>0,'draft'=>0,'featured'=>0]; foreach($projects as $item){if(isset($summary[$item['status']]))$summary[$item['status']]++;if($item['featured'])$summary['featured']++;} ?><!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Manage Projects · Vertex</title><link rel="stylesheet" href="assets/admin.css?v=20261204-hamburger">  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3">
   <link rel="shortcut icon" href="/favicon.svg?v=3">
   <link rel="apple-touch-icon" href="/favicon.svg?v=3">
   <meta name="theme-color" content="#22292E">
