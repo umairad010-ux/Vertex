@@ -59,6 +59,20 @@ function is_developer_account(): bool {
         && empty($_SESSION['team_id']);
 }
 
+function is_operations_account(): bool {
+    // Site Operations is reserved for Admin and Vendor/Admin accounts, not Developers or team roles.
+    return ( !empty($_SESSION['admin_id']) || !empty($_SESSION['vendor_admin_id']) )
+        && empty($_SESSION['developer_id'])
+        && empty($_SESSION['team_id']);
+}
+
+function operations_required(): void {
+    if (!is_operations_account()) {
+        http_response_code(403);
+        exit('You do not have permission to access Site Operations.');
+    }
+}
+
 function admin_required(): void {
     // Developers have the same website-management permissions as administrators.
     if (empty($_SESSION['admin_id']) && empty($_SESSION['vendor_admin_id']) && empty($_SESSION['developer_id'])) {
